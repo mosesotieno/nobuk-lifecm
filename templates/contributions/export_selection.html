@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-download"></i> Export Data</h4>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    <i class="fas fa-file-export fa-4x text-primary"></i>
+                </div>
+                
+                <h5>Choose Export Format</h5>
+                <p class="text-muted">Select the format you want to export the data to</p>
+                
+                <div class="d-grid gap-2">
+                    <a href="{% url 'export-excel' %}" class="btn btn-success">
+                        <i class="fas fa-file-excel"></i> Export to Excel
+                    </a>
+                    <a href="{% url 'export-pdf' %}" class="btn btn-danger">
+                        <i class="fas fa-file-pdf"></i> Export to PDF
+                    </a>
+                    <a href="{% url 'contribution-list' %}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Contributions
+                    </a>
+                </div>
+                
+                <div class="mt-4 p-3 bg-light rounded">
+                    <h6><i class="fas fa-info-circle"></i> Export Includes:</h6>
+                    <ul class="list-unstyled text-start">
+                        <li>✓ All contribution records</li>
+                        <li>✓ Member contact information</li>
+                        <li>✓ Event details</li>
+                        <li>✓ Summary statistics</li>
+                        <li>✓ Formatted financial reports</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

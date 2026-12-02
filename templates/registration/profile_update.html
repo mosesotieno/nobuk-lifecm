@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-edit"></i> Edit Profile</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Account Information</h5>
+                            <div class="mb-3">
+                                <label class="form-label">First Name</label>
+                                {{ user_form.first_name }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Last Name</label>
+                                {{ user_form.last_name }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                {{ user_form.email }}
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5>Contact Information</h5>
+                            <div class="mb-3">
+                                <label class="form-label">Phone Number</label>
+                                {{ profile_form.phone_number }}
+                                <div class="form-text">Your personal contact number</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Member Contact</label>
+                                {{ member_form.contact }}
+                                <div class="form-text">Contact number for members records</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Member Email</label>
+                                {{ member_form.email }}
+                                <div class="form-text">Email for members records</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                        <a href="{% url 'profile' %}" class="btn btn-secondary ms-2">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

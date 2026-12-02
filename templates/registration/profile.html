@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-user"></i> My Profile</h4>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h5>Account Information</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th class="bg-light">Username</th>
+                                    <td>{{ user.username }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light">First Name</th>
+                                    <td>{{ user.first_name|default:"Not set" }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light">Last Name</th>
+                                    <td>{{ user.last_name|default:"Not set" }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light">Email</th>
+                                    <td>{{ user.email|default:"Not set" }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h5>Profile Information</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th class="bg-light">Role</th>
+                                    <td>
+                                        <span class="badge {% if user.userprofile.is_leader %}bg-warning{% else %}bg-info{% endif %}">
+                                            {% if user.userprofile.is_leader %}Leader{% else %}Member{% endif %}
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light">Phone Number</th>
+                                    <td>{{ user.userprofile.phone_number|default:"Not set" }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light">Member Name</th>
+                                    <td>{{ user.member_profile.full_name|default:"Not linked" }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light">Member Contact</th>
+                                    <td>{{ user.member_profile.contact|default:"Not set" }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light">Member Email</th>
+                                    <td>{{ user.member_profile.email|default:"Not set" }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a href="{% url 'profile-update' %}" class="btn btn-primary me-2">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </a>
+                    <a href="{% url 'change-password' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-key"></i> Change Password
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contributions Summary -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-hand-holding-usd"></i> My Contributions Summary</h5>
+            </div>
+            <div class="card-body">
+                {% if user.member_profile and user.member_profile.contributions.all %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for contribution in recent_contributions %}
+                            <tr>
+                                <td>{{ contribution.event.name }}</td>
+                                <td>Ksh {{ contribution.amount }}</td>
+                                <td>{{ contribution.created_at|date:"M d, Y" }}</td>
+                                <td>{{ contribution.notes|default:"-" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-3">
+                    <strong>Total Contributions:</strong> {{ user.member_profile.contributions.count }} contributions
+                    <br>
+                    <strong>Total Amount:</strong> Ksh {{ total_amount }}
+                </div>
+                {% else %}
+                <p class="text-muted">You haven't made any contributions yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

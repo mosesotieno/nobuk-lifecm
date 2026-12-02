@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-plus"></i> Add Contribution
+                </h4>
+            </div>
+            <div class="card-body">
+                {% if selected_member %}
+                <div class="alert alert-success mb-4">
+                    <i class="fas fa-user-check"></i> 
+                    <strong>Adding contribution for: {{ selected_member.full_name }}</strong>
+                    <br>
+                    <small>
+                        Contact: {{ selected_member.contact|default:"N/A" }} | 
+                        Email: {{ selected_member.email|default:"N/A" }}
+                    </small>
+                </div>
+                {% endif %}
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {% if selected_member %}
+                        <!-- Hidden field to submit member ID -->
+                        <input type="hidden" name="member" value="{{ selected_member.id }}">
+                        
+                        <!-- Display disabled field showing selected member -->
+                        <div class="mb-3">
+                            <label class="form-label">member *</label>
+                            <input type="text" class="form-control bg-light" 
+                                   value="{{ selected_member.full_name }}" disabled>
+                            <small class="text-muted">This contribution is for the selected member</small>
+                        </div>
+                    {% else %}
+                        <!-- Normal dropdown when no member is pre-selected -->
+                        <div class="mb-3">
+                            <label class="form-label">member *</label>
+                            <select name="member" class="form-control" required>
+                                <option value="">Select member</option>
+                                {% for member in form.member.field.queryset %}
+                                    <option value="{{ member.id }}">{{ member.full_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    {% endif %}
+                    
+                    <!-- Event Selection -->
+                    <div class="mb-3">
+                        <label class="form-label">Event *</label>
+                        <select name="event" class="form-control" required>
+                            <option value="">Select Event</option>
+                            {% for event in form.event.field.queryset %}
+                                <option value="{{ event.id }}">{{ event.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <!-- Amount Field -->
+                    <div class="mb-3">
+                        <label class="form-label">Amount (Ksh) *</label>
+                        <input type="number" name="amount" class="form-control" 
+                               step="0.01" min="0" placeholder="0.00" required>
+                    </div>
+                    
+                    <!-- Notes Field -->
+                    <div class="mb-3">
+                        <label class="form-label">Notes</label>
+                        <textarea name="notes" class="form-control" rows="3" 
+                                  placeholder="Optional notes about this contribution"></textarea>
+                    </div>
+                    
+                    <!-- Form Buttons -->
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Contribution
+                        </button>
+                        <a href="{% url 'contributions:member-list' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
